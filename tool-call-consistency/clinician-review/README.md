@@ -1,6 +1,6 @@
 # Clinician review of the requests and rewordings
 
-**Reviewer:** Maryam Khalid, physiotherapist (Doctor of Physical Therapy), November 2026, after the model runs. She is married to the author.
+**Reviewer:** Maryam Khalid, physiotherapist (Doctor of Physical Therapy), November 2026, after the model runs. She is a co-author.
 
 **What she checked:** the 8 requests in English and Roman Urdu with the values the tool call must contain, and the 32 Roman Urdu rewordings (4 per request) used in the wording condition, Y/N per question.
 
