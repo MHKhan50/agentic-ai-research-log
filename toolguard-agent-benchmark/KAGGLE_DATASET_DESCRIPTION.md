@@ -25,4 +25,4 @@ The synthetic dataset is released under CC BY 4.0. The code is licensed under MI
 
 ## Suggested citation
 
-ToolGuard synthetic ticket-triage benchmark, version 0.1.0 (2026), generated with the accompanying code and fixed seed. Replace this suggested citation with a versioned repository/archive citation after publication. Do not invent or use a DOI until a repository record actually issues one.
+Hussain, M. (2026). ToolGuard synthetic ticket-triage benchmark, version 0.1.0. Part of Agentic AI Research Log. Zenodo. https://doi.org/10.5281/zenodo.24230498
