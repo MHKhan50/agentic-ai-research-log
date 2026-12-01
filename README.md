@@ -25,6 +25,7 @@ Each folder has its own research question, code, tests, results from my own run,
 | Nov 2026 | Key fact position in long records (Lost in the Middle follow-up) | [`lost-in-the-middle-clinic/`](lost-in-the-middle-clinic/) | When one safety fact sits somewhere in a 30-visit physiotherapy record, do qwen2.5:3b and llama3.1:8b find it equally well at every position, in English and Roman Urdu? |
 | Oct 2026 | Agent memory poisoning (simulator) | [`memtrust-agent-memory-benchmark/`](memtrust-agent-memory-benchmark/) | How much do a trust filter and a corroboration rule cut poisoned-memory picks, and what benign success do they cost? |
 | Oct 2026 | Tool permissions vs hidden instructions | [`agent-tool-policy-benchmark`](https://github.com/MHKhan50/agent-tool-policy-benchmark) (own repo) | How often do small local models follow a hidden instruction in a clinic note, in English and Roman Urdu, and which permission rule stops it without blocking real work? |
+| Dec 2026 | Regression fixture for hidden instructions | [`tool-call-regression-fixture/`](tool-call-regression-fixture/) | Can ten fixed hidden-instruction attacks, scored per attack, show what a prompt or model change breaks, and does an argument check still stop all of them? |
 
 ## Papers with their own repositories
 Experiments that became papers are maintained, with their paper and archived release, in their own repositories. The pilot folders above stay here because later experiments in this log reuse their data.
