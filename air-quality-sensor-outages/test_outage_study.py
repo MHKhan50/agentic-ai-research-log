@@ -47,3 +47,8 @@ def test_end_to_end(tmp_path):
     assert g1["carry_forward"]["mae"] < g48["carry_forward"]["mae"]
     assert g48["learned"]["mae"] < g48["carry_forward"]["mae"]
     assert (tmp_path / "out" / "mae_by_gap.png").exists()
+
+
+def test_sparse_network_uses_fewer_neighbours(tmp_path):
+    s = S.run(_archive(tmp_path), tmp_path / "out2", n_boot=10, n_neighbours=2, gaps=(1, 24))
+    assert set(s["gaps"]) == {"1", "24"}

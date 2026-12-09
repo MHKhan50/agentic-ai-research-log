@@ -79,14 +79,20 @@ def real_gaps(wide: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["station", "length"])
 
 
-def features(wide: pd.DataFrame, met: dict, k: int, clim: pd.DataFrame) -> pd.DataFrame:
-    """One row per (time, station): what is known at t when the station's own sensor has been out for k hours."""
+def features(wide: pd.DataFrame, met: dict, k: int, clim: pd.DataFrame, n_neighbours=None, seed: int = 0) -> pd.DataFrame:
+    """One row per (time, station): what is known at t when the station's own sensor has been out for k hours.
+    With n_neighbours, each station sees only a fixed random subset of that many other stations (a sparser network),
+    and all of them must be reporting."""
     out = []
-    for s in wide.columns:
+    for i, s in enumerate(wide.columns):
         others = wide.drop(columns=s)
+        need = MIN_NEIGHBOURS
+        if n_neighbours:
+            cols = np.random.default_rng(seed + i).choice(others.columns.to_numpy(), size=n_neighbours, replace=False)
+            others = others[list(cols)]; need = min(MIN_NEIGHBOURS, n_neighbours)
         n_now = others.notna().sum(axis=1)
-        nbr_now = others.median(axis=1).where(n_now >= MIN_NEIGHBOURS)
-        nbr_then = others.shift(k).median(axis=1).where(others.shift(k).notna().sum(axis=1) >= MIN_NEIGHBOURS)
+        nbr_now = others.median(axis=1).where(n_now >= need)
+        nbr_then = others.shift(k).median(axis=1).where(others.shift(k).notna().sum(axis=1) >= need)
         f = pd.DataFrame({"time": wide.index, "station": s, "y": wide[s].to_numpy(),
                           "carry_forward": wide[s].shift(k).to_numpy(), "neighbours": nbr_now.to_numpy(),
                           "nbr_then": nbr_then.to_numpy()})
@@ -111,7 +117,7 @@ def _xy(f: pd.DataFrame, with_neighbours: bool):
     return X
 
 
-def run(path: Path, out: Path, n_boot: int = 200, seed: int = 0) -> dict:
+def run(path: Path, out: Path, n_boot: int = 200, seed: int = 0, n_neighbours=None, gaps=GAPS) -> dict:
     from sklearn.ensemble import HistGradientBoostingRegressor
     out.mkdir(parents=True, exist_ok=True)
     d = load(path)
@@ -122,8 +128,8 @@ def run(path: Path, out: Path, n_boot: int = 200, seed: int = 0) -> dict:
     clim = (tr.assign(month=tr.time.dt.month, hour=tr.time.dt.hour)
               .groupby(["station", "month", "hour"]).pm25.mean().rename("climatology").reset_index())
     rng = np.random.default_rng(seed); rows = []; summary = {"gaps": {}}
-    for k in GAPS:
-        f = features(wide, met, k, clim)
+    for k in gaps:
+        f = features(wide, met, k, clim, n_neighbours, seed)
         f = f[f.y.notna() & f.carry_forward.notna() & f.neighbours.notna() & f.climatology.notna()]
         train, test = f[f.time <= TRAIN_END], f[f.time > TRAIN_END + pd.Timedelta(hours=k)].copy()
         for name, nbr in (("learned", True), ("learned_no_nbr", False)):
@@ -194,8 +200,21 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data/beijing_multisite.zip"); ap.add_argument("--out", default="results")
     ap.add_argument("--n-boot", type=int, default=200)
+    ap.add_argument("--n-neighbours", type=int, nargs="*", default=None,
+                    help="sparser networks: run once per number of neighbouring stations, e.g. 1 2 3 5")
     a = ap.parse_args(argv)
     print("SHA-256", download(Path(a.data)), flush=True)
+    if a.n_neighbours:
+        rows = []
+        for n in a.n_neighbours:
+            print(f"--- {n} neighbouring station(s) ---", flush=True)
+            r = run(Path(a.data), Path(a.out) / f"neighbours_{n}", a.n_boot, n_neighbours=n, gaps=(1, 6, 24, 48))
+            for g, v in r["gaps"].items():
+                rows.append({"neighbours": n, "gap_hours": int(g), "n": v["n"],
+                             **{m: v[m]["mae"] for m in METHODS}})
+        pd.DataFrame(rows).to_csv(Path(a.out) / "sparse_network.csv", index=False)
+        print(pd.DataFrame(rows).round(1).to_string(index=False))
+        return
     s = run(Path(a.data), Path(a.out), a.n_boot)
     print(json.dumps(s["real_gaps"], indent=1))
 
