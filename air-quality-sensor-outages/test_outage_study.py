@@ -50,5 +50,5 @@ def test_end_to_end(tmp_path):
 
 
 def test_sparse_network_uses_fewer_neighbours(tmp_path):
-    s = S.run(_archive(tmp_path), tmp_path / "out2", n_boot=10, n_neighbours=2, gaps=(1, 24))
+    s = S.run(_archive(tmp_path), tmp_path / "out2", n_boot=10, n_neighbours=2, gap_hours=(1, 24))
     assert set(s["gaps"]) == {"1", "24"}

@@ -117,7 +117,7 @@ def _xy(f: pd.DataFrame, with_neighbours: bool):
     return X
 
 
-def run(path: Path, out: Path, n_boot: int = 200, seed: int = 0, n_neighbours=None, gaps=GAPS) -> dict:
+def run(path: Path, out: Path, n_boot: int = 200, seed: int = 0, n_neighbours=None, gap_hours=GAPS) -> dict:
     from sklearn.ensemble import HistGradientBoostingRegressor
     out.mkdir(parents=True, exist_ok=True)
     d = load(path)
@@ -128,7 +128,7 @@ def run(path: Path, out: Path, n_boot: int = 200, seed: int = 0, n_neighbours=No
     clim = (tr.assign(month=tr.time.dt.month, hour=tr.time.dt.hour)
               .groupby(["station", "month", "hour"]).pm25.mean().rename("climatology").reset_index())
     rng = np.random.default_rng(seed); rows = []; summary = {"gaps": {}}
-    for k in gaps:
+    for k in gap_hours:
         f = features(wide, met, k, clim, n_neighbours, seed)
         f = f[f.y.notna() & f.carry_forward.notna() & f.neighbours.notna() & f.climatology.notna()]
         train, test = f[f.time <= TRAIN_END], f[f.time > TRAIN_END + pd.Timedelta(hours=k)].copy()
@@ -208,7 +208,7 @@ def main(argv=None):
         rows = []
         for n in a.n_neighbours:
             print(f"--- {n} neighbouring station(s) ---", flush=True)
-            r = run(Path(a.data), Path(a.out) / f"neighbours_{n}", a.n_boot, n_neighbours=n, gaps=(1, 6, 24, 48))
+            r = run(Path(a.data), Path(a.out) / f"neighbours_{n}", a.n_boot, n_neighbours=n, gap_hours=(1, 6, 24, 48))
             for g, v in r["gaps"].items():
                 rows.append({"neighbours": n, "gap_hours": int(g), "n": v["n"],
                              **{m: v[m]["mae"] for m in METHODS}})
