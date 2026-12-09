@@ -44,6 +44,7 @@ Research gaps I am tracking: [gap-bank.md](gap-bank.md)
 | Oct 2026 | Air quality, Lahore | [`lahore-smog/`](lahore-smog/) | On what share of days did Lahore's PM2.5 exceed the WHO 24-hour guideline in the last year? |
 | Oct 2026 | Air quality, six cities | [`pakistan-cities-air/`](pakistan-cities-air/) | How do six Pakistani cities compare on PM2.5, and which lack open monitoring data? |
 | Oct 2026 | AI road-safety cameras, UK | [`uk-ai-road-cameras/`](uk-ai-road-cameras/) | How many AI phone/seatbelt camera flags could be wrong, and how much does human review matter? |
+| Dec 2026 | Air-quality sensor outages, Beijing | [`air-quality-sensor-outages/`](air-quality-sensor-outages/) | When a PM2.5 sensor fails, how much better than repeating the last reading do neighbouring stations and a learned model estimate the current value, as the outage grows from 1 to 48 hours? |
 
 ## Articles
 Plain-language write-ups of each experiment:
@@ -58,6 +59,7 @@ Plain-language write-ups of each experiment:
 - [In 20 clinic consultations, local AI lost red flags and the injured side when patients spoke Roman Urdu](https://masmatixinnovations.co.uk/insights/roman-urdu-soap-benchmark.html)
 - [Telling a local AI to write the injured side made it write the wrong side](https://masmatixinnovations.co.uk/insights/injured-side-rule-roman-urdu.html)
 - [Checking the injured side with code, not the AI, caught all 43 wrong sides in Roman Urdu notes](https://masmatixinnovations.co.uk/insights/side-mismatch-check-roman-urdu.html)
+- [When an air-quality sensor goes silent, its neighbours know more than its last reading](https://masmatixinnovations.co.uk/insights/air-quality-sensor-outage-filling.html)
 - [A medical similarity metric scores "left knee" closer to "right knee" than "lumbar spine" to "lower back"](https://masmatixinnovations.co.uk/insights/soft-anatomy-match-roman-urdu.html)
 - [A small local AI checked clinic notes for missing facts. It caught lost urgency, and passed two missing red flags](https://masmatixinnovations.co.uk/insights/llm-omission-judge.html)
 - [ToolGuard: testing tool guards and retries in an AI agent](https://masmatixinnovations.co.uk/insights/toolguard-agent-benchmark.html)
