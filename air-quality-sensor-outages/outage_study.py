@@ -210,7 +210,7 @@ def main(argv=None):
             print(f"--- {n} neighbouring station(s) ---", flush=True)
             r = run(Path(a.data), Path(a.out) / f"neighbours_{n}", a.n_boot, n_neighbours=n, gap_hours=(1, 6, 24, 48))
             for g, v in r["gaps"].items():
-                rows.append({"neighbours": n, "gap_hours": int(g), "n": v["n"],
+                rows.append({"neighbour_stations": n, "gap_hours": int(g), "n": v["n"],
                              **{m: v[m]["mae"] for m in METHODS}})
         pd.DataFrame(rows).to_csv(Path(a.out) / "sparse_network.csv", index=False)
         print(pd.DataFrame(rows).round(1).to_string(index=False))

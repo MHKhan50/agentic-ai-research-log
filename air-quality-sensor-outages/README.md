@@ -54,7 +54,20 @@ Test period March 2016 to February 2017, about 100,000 station-hours per outage 
 
 ![Real outage lengths](results/real_gaps.png)
 
-**In practice:** fill gaps of an hour with the last reading or a model; for anything longer, use the neighbouring stations. A sparse network, like those in most Pakistani cities, loses exactly this safety net.
+### Sparse networks
+To see how much a thin network loses, each station kept only its 1, 2, 3 or 5 nearest other stations (`python outage_study.py --n-neighbours 1 2 3 5`, Kaggle notebook [`notebooks/air_quality_sparse_network_cpu.ipynb`](notebooks/air_quality_sparse_network_cpu.ipynb)). Mean absolute error in µg/m³ with 95% day-bootstrap intervals; full table in `results/sparse/sparse_network.csv`.
+
+| Nearest stations used | Neighbours' median | Learned model, 1 h | Learned model, 48 h | Last reading, 48 h |
+|---|---|---|---|---|
+| 1 | 21.2 (19.3–23.0) | 9.6 | 20.2 (18.3–21.9) | 73.5 |
+| 2 | 19.5 (17.9–21.3) | 9.3 | 18.4 (16.7–19.9) | 73.9 |
+| 3 | 18.7 (16.9–20.4) | 9.3 | 17.7 (16.0–19.3) | 74.3 |
+| 5 | 18.9 (17.2–20.6) | 9.4 | 17.9 (16.1–19.4) | 74.5 |
+| all 11 (main run) | 16.2 | 8.8 | 15.5 | 73.5 |
+
+6. **Even one neighbour does most of the work.** With a single nearby station, the 48-hour error is 20 µg/m³ against 74 for the last reading and 40 with no neighbours. Going from one neighbour to all eleven lowers it by about 5 µg/m³ more; beyond three neighbours there is no clear gain, and the intervals overlap.
+
+**In practice:** fill gaps of an hour with the last reading or a model; for anything longer, use neighbouring stations. Even one or two nearby monitors keep the error low, so in a sparse network, like those in most Pakistani cities, a second monitor near each existing one is worth more than a better gap-filling model.
 
 ## Limitations
 - One city and one network of 12 stations, 2013 to 2017; stations closer together or further apart will gain more or less from neighbours.
