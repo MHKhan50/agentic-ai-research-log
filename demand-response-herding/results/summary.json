@@ -1,0 +1,283 @@
+{
+ "source": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv",
+ "sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+ "days": 455,
+ "first_day": "2018-10-02",
+ "last_day": "2019-12-31",
+ "fractions": [
+  0.005,
+  0.02,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "agents": 100,
+ "seeds": 3,
+ "results": {
+  "0.005": {
+   "fixed": {
+    "peak_rise": 0.0064260240316693345,
+    "unit_cost": 43.34428343070487,
+    "new_peak_hour": 0.05054945054945055
+   },
+   "greedy": {
+    "peak_rise": 0.002695650228029243,
+    "unit_cost": 39.32765070940655,
+    "new_peak_hour": 0.04395604395604396
+   },
+   "coordinated": {
+    "peak_rise": 0.0026814030249343837,
+    "unit_cost": 39.32771652805658,
+    "new_peak_hour": 0.04395604395604396
+   },
+   "greedy_minus_fixed_peak_rise": {
+    "mean": -0.0037303738036400923,
+    "lo": -0.003910186656275903,
+    "hi": -0.003552276962121581,
+    "share_positive": 0.017582417582417582
+   },
+   "greedy_minus_fixed_unit_cost": {
+    "mean": -4.016632721298321,
+    "lo": -4.23050530887024,
+    "hi": -3.8049915889064985,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_fixed_peak_rise": {
+    "mean": -0.003744621006734952,
+    "lo": -0.003922375487668013,
+    "hi": -0.0035662027329180722,
+    "share_positive": 0.017582417582417582
+   },
+   "coordinated_minus_fixed_unit_cost": {
+    "mean": -4.016566902648301,
+    "lo": -4.230453033942778,
+    "hi": -3.804930555743732,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_greedy_peak_rise": {
+    "mean": -1.4247203094859726e-05,
+    "lo": -2.4565520458015863e-05,
+    "hi": -5.7846844793351176e-06,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_greedy_unit_cost": {
+    "mean": 6.581865002057098e-05,
+    "lo": 1.2770067676749644e-05,
+    "hi": 0.00014066828417763681,
+    "share_positive": 0.1978021978021978
+   }
+  },
+  "0.02": {
+   "fixed": {
+    "peak_rise": 0.027163372250966843,
+    "unit_cost": 43.34428343070487,
+    "new_peak_hour": 0.21465201465201464
+   },
+   "greedy": {
+    "peak_rise": 0.012031476205852954,
+    "unit_cost": 39.32765070940655,
+    "new_peak_hour": 0.21465201465201464
+   },
+   "coordinated": {
+    "peak_rise": 0.011753904446612642,
+    "unit_cost": 39.328686838473864,
+    "new_peak_hour": 0.2153846153846154
+   },
+   "greedy_minus_fixed_peak_rise": {
+    "mean": -0.015131896045113889,
+    "lo": -0.015885164839432066,
+    "hi": -0.014443797427679426,
+    "share_positive": 0.01978021978021978
+   },
+   "greedy_minus_fixed_unit_cost": {
+    "mean": -4.016632721298321,
+    "lo": -4.240650645940145,
+    "hi": -3.8119521239757885,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_fixed_peak_rise": {
+    "mean": -0.015409467804354201,
+    "lo": -0.016147845048778486,
+    "hi": -0.014728183961784644,
+    "share_positive": 0.01098901098901099
+   },
+   "coordinated_minus_fixed_unit_cost": {
+    "mean": -4.015596592231009,
+    "lo": -4.2395020947185795,
+    "hi": -3.811075615823886,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_greedy_peak_rise": {
+    "mean": -0.00027757175924031385,
+    "lo": -0.0003792960203731626,
+    "hi": -0.00018842511129391057,
+    "share_positive": 0.004395604395604396
+   },
+   "coordinated_minus_greedy_unit_cost": {
+    "mean": 0.001036129067312715,
+    "lo": 0.0006702375815472293,
+    "hi": 0.0014304223426917625,
+    "share_positive": 0.2703296703296703
+   }
+  },
+  "0.05": {
+   "fixed": {
+    "peak_rise": 0.07370085339355069,
+    "unit_cost": 43.34428343070487,
+    "new_peak_hour": 0.42344322344322344
+   },
+   "greedy": {
+    "peak_rise": 0.03775081764308947,
+    "unit_cost": 39.32765070940655,
+    "new_peak_hour": 0.4798534798534798
+   },
+   "coordinated": {
+    "peak_rise": 0.03541180358152224,
+    "unit_cost": 39.33429448405514,
+    "new_peak_hour": 0.482051282051282
+   },
+   "greedy_minus_fixed_peak_rise": {
+    "mean": -0.03595003575046121,
+    "lo": -0.03768564081021604,
+    "hi": -0.034192324885207036,
+    "share_positive": 0.03076923076923077
+   },
+   "greedy_minus_fixed_unit_cost": {
+    "mean": -4.016632721298321,
+    "lo": -4.224935763641012,
+    "hi": -3.7999066430571746,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_fixed_peak_rise": {
+    "mean": -0.03828904981202845,
+    "lo": -0.03995169872381398,
+    "hi": -0.036621674829305444,
+    "share_positive": 0.01098901098901099
+   },
+   "coordinated_minus_fixed_unit_cost": {
+    "mean": -4.009988946649721,
+    "lo": -4.217952629012848,
+    "hi": -3.7934259970502007,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_greedy_peak_rise": {
+    "mean": -0.0023390140615672387,
+    "lo": -0.002907154993681309,
+    "hi": -0.0018241214090206988,
+    "share_positive": 0.04835164835164835
+   },
+   "coordinated_minus_greedy_unit_cost": {
+    "mean": 0.006643774648600377,
+    "lo": 0.005082517373942905,
+    "hi": 0.008423893783797846,
+    "share_positive": 0.4351648351648352
+   }
+  },
+  "0.1": {
+   "fixed": {
+    "peak_rise": 0.16142621197835527,
+    "unit_cost": 43.34428343070487,
+    "new_peak_hour": 0.5794871794871794
+   },
+   "greedy": {
+    "peak_rise": 0.11059594179368376,
+    "unit_cost": 39.32765070940655,
+    "new_peak_hour": 0.7655677655677656
+   },
+   "coordinated": {
+    "peak_rise": 0.10071231927980147,
+    "unit_cost": 39.353394318713775,
+    "new_peak_hour": 0.7670329670329671
+   },
+   "greedy_minus_fixed_peak_rise": {
+    "mean": -0.05083027018467149,
+    "lo": -0.054260492276280096,
+    "hi": -0.047398854466731935,
+    "share_positive": 0.07692307692307693
+   },
+   "greedy_minus_fixed_unit_cost": {
+    "mean": -4.016632721298321,
+    "lo": -4.2416063344539605,
+    "hi": -3.7960623709573205,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_fixed_peak_rise": {
+    "mean": -0.060713892698553804,
+    "lo": -0.06367931186240396,
+    "hi": -0.05776911954335252,
+    "share_positive": 0.01098901098901099
+   },
+   "coordinated_minus_fixed_unit_cost": {
+    "mean": -3.9908891119910983,
+    "lo": -4.215330097805838,
+    "hi": -3.7713013280938577,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_greedy_peak_rise": {
+    "mean": -0.009883622513882306,
+    "lo": -0.011484978399870676,
+    "hi": -0.008492553855606917,
+    "share_positive": 0.08131868131868132
+   },
+   "coordinated_minus_greedy_unit_cost": {
+    "mean": 0.025743609307222637,
+    "lo": 0.021740575548655102,
+    "hi": 0.029944876551213306,
+    "share_positive": 0.676923076923077
+   }
+  },
+  "0.2": {
+   "fixed": {
+    "peak_rise": 0.35458990850418104,
+    "unit_cost": 43.34428343070487,
+    "new_peak_hour": 0.7106227106227105
+   },
+   "greedy": {
+    "peak_rise": 0.32115485678020045,
+    "unit_cost": 39.32765070940655,
+    "new_peak_hour": 0.9333333333333332
+   },
+   "coordinated": {
+    "peak_rise": 0.2849119296736118,
+    "unit_cost": 39.45003755790064,
+    "new_peak_hour": 0.9296703296703297
+   },
+   "greedy_minus_fixed_peak_rise": {
+    "mean": -0.03343505172398065,
+    "lo": -0.038617787408411756,
+    "hi": -0.02806732680553899,
+    "share_positive": 0.27912087912087913
+   },
+   "greedy_minus_fixed_unit_cost": {
+    "mean": -4.016632721298321,
+    "lo": -4.232039504457307,
+    "hi": -3.8227236906727353,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_fixed_peak_rise": {
+    "mean": -0.06967797883056927,
+    "lo": -0.07368272793352293,
+    "hi": -0.06572857522649674,
+    "share_positive": 0.03956043956043956
+   },
+   "coordinated_minus_fixed_unit_cost": {
+    "mean": -3.8942458728042224,
+    "lo": -4.1059478595637415,
+    "hi": -3.6972119481053682,
+    "share_positive": 0.0
+   },
+   "coordinated_minus_greedy_peak_rise": {
+    "mean": -0.03624292710658863,
+    "lo": -0.039528446392632755,
+    "hi": -0.033216788674826546,
+    "share_positive": 0.05274725274725275
+   },
+   "coordinated_minus_greedy_unit_cost": {
+    "mean": 0.12238684849409817,
+    "lo": 0.10925924576187672,
+    "hi": 0.13579577281186403,
+    "share_positive": 0.9032967032967033
+   }
+  }
+ }
+}

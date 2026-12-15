@@ -45,7 +45,7 @@ Research gaps I am tracking: [gap-bank.md](gap-bank.md)
 | Oct 2026 | Air quality, six cities | [`pakistan-cities-air/`](pakistan-cities-air/) | How do six Pakistani cities compare on PM2.5, and which lack open monitoring data? |
 | Oct 2026 | AI road-safety cameras, UK | [`uk-ai-road-cameras/`](uk-ai-road-cameras/) | How many AI phone/seatbelt camera flags could be wrong, and how much does human review matter? |
 | Dec 2026 | Air-quality sensor outages, Beijing | [`air-quality-sensor-outages/`](air-quality-sensor-outages/) | When a PM2.5 sensor fails, how much better than repeating the last reading do neighbouring stations and a learned model estimate the current value, as the outage grows from 1 to 48 hours? |
-| Dec 2026 | Demand-response herding, German grid | [`demand-response-herding/`](demand-response-herding/) | When many flexible loads each chase the cheapest hours, at what share of demand do they create a new peak, and how much does a shared scheduler avoid at what cost? |
+| Dec 2026 | Demand-response herding, German grid | [`demand-response-herding/`](demand-response-herding/) | When many flexible loads each chase the cheapest hours, at what share of demand do they create a new peak, and how much does a shared scheduler avoid at what cost? Result: herding grows with the share; at 20% a shared scheduler cuts the peak rise by 3.6 points for 0.3% more cost. |
 
 ## Articles
 Plain-language write-ups of each experiment:
