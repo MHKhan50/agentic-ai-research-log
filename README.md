@@ -79,3 +79,9 @@ python -m pytest -q
 
 ## Licence and citation
 Code is released under the [MIT licence](LICENSE). Third-party data (OpenAQ and its providers, public trial figures) and models (OpenAI Whisper, MIT licence) keeps its original licence and is credited in each folder. To cite this work, use the DOI [10.5281/zenodo.24230498](https://doi.org/10.5281/zenodo.24230498) (release v0.1.0) or see [CITATION.cff](CITATION.cff).
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
