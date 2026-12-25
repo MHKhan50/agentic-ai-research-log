@@ -1,6 +1,7 @@
 # Research Log
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24230498.svg)](https://doi.org/10.5281/zenodo.24230498)
+[![tests](https://github.com/MHKhan50/agentic-ai-research-log/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/agentic-ai-research-log/actions/workflows/tests.yml)
 
 A public log of small, reproducible experiments, run on a MacBook M4 (16 GB).
 Each folder has its own research question, code, tests, results from my own run, and honest limitations.
