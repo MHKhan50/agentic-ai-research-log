@@ -78,6 +78,16 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
+## Datasets, models and demos
+
+- Urdu clinic speech, Whisper transcripts and WER (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/urdu-clinic-speech-whisper-transcripts-and-wer>
+- Urdu clinic speech (Hugging Face): <https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer>
+- ToolGuard benchmark (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/toolguard-tool-using-agent-reliability-benchmark>
+- ToolGuard benchmark (Hugging Face): <https://huggingface.co/datasets/MHkhan50/toolguard-agent-benchmark>
+- MemTrust-Lite memory poisoning (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/memtrust-lite-agent-memory-poisoning-synthetic>
+- MemTrust-Lite memory poisoning (Hugging Face): <https://huggingface.co/datasets/MHkhan50/memtrust-lite-memory-poisoning>
+- Six Pakistani cities, daily PM2.5 (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/pakistan-six-cities-daily-pm2-5-2025-2026>
+
 ## Licence and citation
 Code is released under the [MIT licence](LICENSE). Third-party data (OpenAQ and its providers, public trial figures) and models (OpenAI Whisper, MIT licence) keeps its original licence and is credited in each folder. To cite this work, use the DOI [10.5281/zenodo.24230498](https://doi.org/10.5281/zenodo.24230498) (release v0.1.0) or see [CITATION.cff](CITATION.cff).
 
