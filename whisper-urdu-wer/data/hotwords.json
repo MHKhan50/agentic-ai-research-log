@@ -1,0 +1,205 @@
+{
+  "term_variants": {
+    "MRI": [
+      "ایم آر آئی",
+      "mri",
+      "m r i"
+    ],
+    "X-ray": [
+      "ایکسرے",
+      "ایکس رے",
+      "x-ray",
+      "xray",
+      "x ray"
+    ],
+    "physiotherapy": [
+      "فزیوتھراپی",
+      "فزیو تھراپی",
+      "physiotherapy",
+      "فزیو"
+    ],
+    "report": [
+      "رپورٹ",
+      "report"
+    ],
+    "appointment": [
+      "اپوائنٹمنٹ",
+      "appointment"
+    ],
+    "stretching": [
+      "سٹریچنگ",
+      "اسٹریچنگ",
+      "stretching"
+    ],
+    "injection": [
+      "انجیکشن",
+      "injection"
+    ],
+    "sugar": [
+      "شوگر",
+      "sugar"
+    ],
+    "blood pressure": [
+      "بلڈ پریشر",
+      "blood pressure",
+      "بی پی"
+    ],
+    "sciatica": [
+      "سائیٹیکا",
+      "سائٹیکا",
+      "sciatica"
+    ],
+    "disc": [
+      "ڈسک",
+      "disc"
+    ],
+    "painkiller": [
+      "پین کلر",
+      "painkiller",
+      "pain killer"
+    ],
+    "posture": [
+      "پوسچر",
+      "posture"
+    ],
+    "ligament": [
+      "لیگامنٹ",
+      "ligament"
+    ],
+    "meniscus": [
+      "مینسکس",
+      "مینیسکس",
+      "meniscus"
+    ],
+    "squats": [
+      "اسکواٹس",
+      "سکواٹس",
+      "squats"
+    ],
+    "ice pack": [
+      "آئس پیک",
+      "ice pack"
+    ],
+    "brace": [
+      "بریس",
+      "brace"
+    ],
+    "ultrasound": [
+      "الٹراساؤنڈ",
+      "الٹرا ساؤنڈ",
+      "ultrasound"
+    ],
+    "frozen shoulder": [
+      "فروزن شولڈر",
+      "frozen shoulder"
+    ],
+    "exercise band": [
+      "ایکسرسائز بینڈ",
+      "exercise band"
+    ],
+    "follow-up": [
+      "فالو اپ",
+      "فالواپ",
+      "follow up",
+      "follow-up"
+    ],
+    "CBC": [
+      "سی بی سی",
+      "cbc",
+      "c b c"
+    ],
+    "vitamin D": [
+      "وٹامن ڈی",
+      "vitamin d"
+    ],
+    "exercise": [
+      "ایکسرسائز",
+      "exercise"
+    ],
+    "operation": [
+      "آپریشن",
+      "operation"
+    ]
+  },
+  "visit_lists": {
+    "back": [
+      "MRI",
+      "X-ray",
+      "physiotherapy",
+      "sciatica",
+      "disc",
+      "painkiller",
+      "posture",
+      "stretching",
+      "report",
+      "appointment"
+    ],
+    "knee": [
+      "MRI",
+      "X-ray",
+      "physiotherapy",
+      "ligament",
+      "meniscus",
+      "squats",
+      "ice pack",
+      "brace",
+      "injection",
+      "operation"
+    ],
+    "shoulder": [
+      "MRI",
+      "ultrasound",
+      "physiotherapy",
+      "frozen shoulder",
+      "injection",
+      "stretching",
+      "exercise band",
+      "painkiller",
+      "sugar",
+      "exercise"
+    ],
+    "general": [
+      "blood pressure",
+      "sugar",
+      "report",
+      "appointment",
+      "follow-up",
+      "painkiller",
+      "physiotherapy",
+      "CBC",
+      "vitamin D",
+      "X-ray"
+    ]
+  },
+  "clip_visit": {
+    "clip1": "back",
+    "clip4": "back",
+    "clip5": "back",
+    "clip6": "back",
+    "clip2": "knee",
+    "clip7": "knee",
+    "clip8": "knee",
+    "clip9": "knee",
+    "clip3": "shoulder",
+    "clip10": "shoulder",
+    "clip11": "shoulder",
+    "clip12": "shoulder",
+    "clip13": "general",
+    "clip14": "general",
+    "clip15": "general"
+  },
+  "quiet_clips": {
+    "quiet1": "silence",
+    "quiet2": "silence",
+    "quiet3": "silence",
+    "quiet4": "filler",
+    "quiet5": "filler"
+  },
+  "quiet_visit": {
+    "quiet1": "back",
+    "quiet2": "knee",
+    "quiet3": "shoulder",
+    "quiet4": "general",
+    "quiet5": "knee"
+  }
+}
