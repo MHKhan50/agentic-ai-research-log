@@ -58,6 +58,21 @@ Per-clip numbers: [`results/results.csv`](results/results.csv). Raw transcripts:
 - For a local note-drafting tool I would choose **small**. Base recovered fewer key terms than tiny (46% vs 50%), while small was best on every measure and, at a real-time factor of 0.13, is still fast enough for live use. Even small missed every X-ray and MRI, so model choice alone will not fix English medical terms.
 - I listened back to clip 3 and confirmed that I said "مشکل" where the script had "تکلیف". The model was right there, so part of the measured error comes from my reading, not from Whisper.
 
+## Hotword study (clinical-term biasing)
+
+**Question:** does biasing Whisper toward clinical terms recover the code-switched words it misses, and how many wrong terms does it add? The design follows a Kaggle discussion with Abishek Sridharan, who ran the same comparison on Tamil phone clips.
+
+- **Clips:** the 3 clips above plus 12 new fictional consultations ([`data/references/`](data/references/), clip4 to clip15), four visit types (back, knee, shoulder, general follow-up), and 5 quiet clips ([`data/references_quiet/`](data/references_quiet/)): 3 near-silent (room noise only, the right output is nothing) and 2 filler-only ("ہمم، اچھا، جی").
+- **Arms** ([`run_hotwords.py`](run_hotwords.py)), for tiny, base and small: `none`; `short`, faster-whisper `hotwords` with the 10-term list for the clip's visit type; `long`, `hotwords` with all 26 study terms; `prompt`, `initial_prompt` with the same 10 terms. Lists are in [`data/hotwords.json`](data/hotwords.json). The short list for a visit type is fixed in advance and is not taken from the clip, so some listed terms are not said in a given clip.
+- **Metrics** ([`hotword_metrics.py`](hotword_metrics.py)): WER and key-term recall on the 15 speech clips; **wrong list words inserted**, any occurrence of one of the 26 terms beyond what the reference contains, each repeat counted, checked in every arm; **clips with an insertion** next to the word count, so one bad clip cannot hide in a total; **loop clips**, where a group of one to four words repeats back to back at least three times (catches both "MRI MRI MRI" and "x y z x y z x y z"), with WER and insertions also reported without them; for the quiet clips, **silent clips with any output** and list words inserted.
+
+```bash
+python run_hotwords.py              # records the 17 new clips if missing, then 3 models x 4 arms x 20 clips
+python -m pytest -q
+```
+
+Outputs go to [`results/hotwords/`](results/hotwords/): `per_clip.csv` (every transcript), `summary.csv`, `summary.md` and `hotwords.png`.
+
 ## Limitations
 - One speaker, three clips, read speech in a quiet room. Real consultations have two voices, interruptions, background noise and regional accents. These numbers are a smoke test, not a benchmark.
 - The reference scripts were written before recording. Confirmed reading deviation: "مشکل" for "تکلیف" in clip 3 (counted as an error for every model). A few other differences ("لیتے" for "لیتی", an extra "بھی") appear in both base and small and may also be my reading; they were not checked.
@@ -66,7 +81,6 @@ Per-clip numbers: [`results/results.csv`](results/results.csv). Raw transcripts:
 - Urdu vs Hindi script: if Whisper writes Devanagari, every word counts as wrong even when the sound was right. Here the language was forced to Urdu, so this did not happen.
 
 ## Next steps
-- **Fix the clinical words cheaply first:** pass a short medical vocabulary as Whisper's `initial_prompt` and measure whether key-term recall rises, without retraining.
 - Score terms per occurrence (not just presence) and add a sound-alike match (e.g. ignoring a missing ھ) to separate "heard but misspelled" from "not heard".
 - Add a second speaker and background noise (clinic fan, traffic); compare with `medium` and an Urdu fine-tuned Whisper.
 - Feed the transcripts into the local LLM note-drafting step and check whether transcript errors change the red-flag section of the note.
